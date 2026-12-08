@@ -1,0 +1,5 @@
+# Optional dependencies used only to regenerate documentation assets.
+# The application itself does not need any of these packages.
+reportlab>=4.0
+Pillow>=10.0
+pypdf>=4.0

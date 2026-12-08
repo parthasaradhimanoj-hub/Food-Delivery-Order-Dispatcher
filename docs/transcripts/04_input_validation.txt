@@ -1,0 +1,94 @@
+$ python main.py
+# Scenario: Invalid menu choices, blank fields, invalid IDs and duplicate IDs
+# Note: scripted input; this file contains real program output.
+
+==========================================
+      FOOD DELIVERY ORDER DISPATCHER
+==========================================
+  Queue (FIFO) | Python 3 Console App
+==========================================
+
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: abc
+[ERROR] 'abc' is not a valid choice. Please enter a number from 1 to 6.
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 9
+[ERROR] '9' is not a valid choice. Please enter a number from 1 to 6.
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 1
+
+------------------------------------------------------------
+ADD NEW ORDER
+------------------------------------------------------------
+Tip: type 'cancel' at any prompt to return to the menu.
+
+Enter Order ID: abc
+[ERROR] Order ID must be a whole number (digits only).
+Enter Order ID: 0
+[ERROR] Order ID must be between 1 and 999999.
+Enter Order ID: 101
+Enter Customer Name: 
+[ERROR] Customer name cannot be empty.
+Enter Customer Name: Aarav Sharma
+Enter Food / Order Description: 
+[ERROR] Food / order description cannot be empty.
+Enter Food / Order Description: 2x Paneer Wrap, 1x Masala Chai
+Enter Delivery Address: 
+[ERROR] Delivery address cannot be empty.
+Enter Delivery Address: 12 MG Road, Pune
+
+[SUCCESS] Order #101 added to the queue.
+Position in queue: 1 of 1
+Status: Pending
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 1
+
+------------------------------------------------------------
+ADD NEW ORDER
+------------------------------------------------------------
+Tip: type 'cancel' at any prompt to return to the menu.
+
+Enter Order ID: 101
+[ERROR] Order ID 101 already exists in the pending queue (position 1). Please use a unique ID.
+Enter Order ID: cancel
+
+[INFO] Add order cancelled. No order was queued.
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 6
+
+Thank you for using the Food Delivery Order Dispatcher. Goodbye!

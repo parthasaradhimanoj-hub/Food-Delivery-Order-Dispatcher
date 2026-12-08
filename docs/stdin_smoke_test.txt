@@ -1,0 +1,74 @@
+==========================================
+      FOOD DELIVERY ORDER DISPATCHER
+==========================================
+  Queue (FIFO) | Python 3 Console App
+==========================================
+
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 
+------------------------------------------------------------
+ADD NEW ORDER
+------------------------------------------------------------
+Tip: type 'cancel' at any prompt to return to the menu.
+
+Enter Order ID: Enter Customer Name: Enter Food / Order Description: Enter Delivery Address: 
+[SUCCESS] Order #101 added to the queue.
+Position in queue: 1 of 1
+Status: Pending
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 
+------------------------------------------------------------
+PENDING ORDERS (FIFO ORDER)
+------------------------------------------------------------
+Pos Order ID Customer           Food / Order              Delivery Address        Status    
+--------------------------------------------------------------------------------------------
+1   101      Aarav Sharma       2x Paneer Wrap            12 MG Road, Pune        Pending   
+
+Total pending orders: 1
+Next to dispatch (front): #101 - Aarav Sharma
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 
+------------------------------------------------------------
+DISPATCH NEXT ORDER
+------------------------------------------------------------
+[SUCCESS] Order dispatched to the next available rider.
+  Order ID : 101
+  Customer : Aarav Sharma
+  Food     : 2x Paneer Wrap
+  Address  : 12 MG Road, Pune
+  Status   : Dispatched
+  Placed   : 08-Dec-2026 11:39:53
+
+Remaining pending orders: 0
+The queue is now empty.
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 
+Thank you for using the Food Delivery Order Dispatcher. Goodbye!

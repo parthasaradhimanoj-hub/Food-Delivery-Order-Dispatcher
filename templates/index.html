@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Delivery Order Dispatcher — FIFO Queue</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">Q</div>
+        <div>
+          <h1>Food Delivery Order Dispatcher</h1>
+          <p class="subtitle">Manual Linked-List Queue (FIFO) &bull; Flask Web Console</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="seed-btn" type="button" class="btn btn-secondary">
+          Load Sample Orders
+        </button>
+        <button id="dispatch-btn" type="button" class="btn btn-primary">
+          Dispatch Next Order (Dequeue)
+        </button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <section class="stats-grid" aria-label="Queue summary">
+      <article class="stat-card">
+        <span class="stat-label">Pending Orders</span>
+        <strong id="stat-pending" class="stat-value">0</strong>
+        <span class="stat-hint">Waiting in OrderQueue</span>
+      </article>
+      <article class="stat-card stat-card-accent">
+        <span class="stat-label">Next to Dispatch (Peek / Front)</span>
+        <strong id="stat-next" class="stat-value stat-value-sm">Queue Empty</strong>
+        <span id="stat-next-sub" class="stat-hint">O(1) front pointer lookup</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Dispatched Orders</span>
+        <strong id="stat-dispatched" class="stat-value">0</strong>
+        <span class="stat-hint">Dequeued in FIFO order</span>
+      </article>
+    </section>
+
+    <section class="card queue-visual-card" aria-label="Linked-node queue visualization">
+      <div class="card-header">
+        <div>
+          <h2>Live Linked-Queue Structure</h2>
+          <p class="card-subtitle">
+            <code>enqueue()</code> attaches at <strong>rear</strong> (O(1));
+            <code>dequeue()</code> removes from <strong>front</strong> (O(1)).
+          </p>
+        </div>
+        <span class="pill">FIFO Principle</span>
+      </div>
+      <div id="queue-chain" class="queue-chain" aria-live="polite">
+        <div class="empty-chain">
+          <code>front = None</code> &nbsp;|&nbsp; <code>rear = None</code> &mdash; Queue is empty.
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <div class="left-column">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Add New Order (Enqueue)</h2>
+              <p class="card-subtitle">Validates fields using <code>order.py</code> rules and checks duplicate IDs.</p>
+            </div>
+          </div>
+          <form id="add-order-form" class="order-form" novalidate>
+            <div class="field">
+              <label for="order-id">Order ID</label>
+              <input
+                id="order-id"
+                name="order_id"
+                type="text"
+                inputmode="numeric"
+                placeholder="e.g. 101 (digits 1–999999)"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="customer-name">Customer Name</label>
+              <input
+                id="customer-name"
+                name="customer_name"
+                type="text"
+                placeholder="e.g. Aarav Sharma"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="food-description">Food / Order Description</label>
+              <input
+                id="food-description"
+                name="food_description"
+                type="text"
+                placeholder="e.g. 2x Paneer Wrap, 1x Masala Chai"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="delivery-address">Delivery Address</label>
+              <input
+                id="delivery-address"
+                name="delivery_address"
+                type="text"
+                placeholder="e.g. 12 MG Road, Pune"
+                required
+              />
+            </div>
+            <div id="form-error" class="inline-error hidden" role="alert"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enqueue Order</button>
+              <button id="clear-form-btn" type="button" class="btn btn-ghost">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Search Order (Linear Search)</h2>
+              <p class="card-subtitle">Walks from <code>front</code> to <code>rear</code> (O(n)) to locate 1-based position.</p>
+            </div>
+          </div>
+          <form id="search-form" class="search-row" novalidate>
+            <input
+              id="search-order-id"
+              type="text"
+              inputmode="numeric"
+              placeholder="Enter Order ID (e.g. 102)"
+              aria-label="Order ID to search"
+            />
+            <button type="submit" class="btn btn-secondary">Search</button>
+            <button id="clear-search-btn" type="button" class="btn btn-ghost">Reset</button>
+          </form>
+          <div id="search-result" class="search-result hidden" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <div class="right-column">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Pending Orders (FIFO Order)</h2>
+              <p class="card-subtitle">Non-destructive <code>traverse()</code> from front to rear.</p>
+            </div>
+            <span id="pending-badge" class="pill pill-muted">0 pending</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pos</th>
+                  <th>ID</th>
+                  <th>Customer</th>
+                  <th>Food / Order</th>
+                  <th>Address</th>
+                  <th>Placed</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="pending-tbody">
+                <tr>
+                  <td colspan="7" class="empty-cell">No pending orders in the queue.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Dispatched History</h2>
+              <p class="card-subtitle">Most recently dispatched orders appear first.</p>
+            </div>
+            <span id="dispatched-badge" class="pill pill-success">0 dispatched</span>
+          </div>
+          <div id="dispatched-list" class="dispatched-list">
+            <p class="empty-muted">No orders have been dispatched yet.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

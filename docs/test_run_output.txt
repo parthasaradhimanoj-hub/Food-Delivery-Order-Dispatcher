@@ -1,0 +1,37 @@
+test_add_order_through_menu (test_project.TestApplication.test_add_order_through_menu) ... ok
+test_blank_customer_name_is_rejected_then_reprompted (test_project.TestApplication.test_blank_customer_name_is_rejected_then_reprompted) ... ok
+test_blank_food_and_address_are_rejected (test_project.TestApplication.test_blank_food_and_address_are_rejected) ... ok
+test_cancel_aborts_add_order_without_side_effects (test_project.TestApplication.test_cancel_aborts_add_order_without_side_effects) ... ok
+test_dispatch_from_empty_queue_is_handled (test_project.TestApplication.test_dispatch_from_empty_queue_is_handled) ... ok
+test_dispatch_orders_in_fifo_order_and_updates_status (test_project.TestApplication.test_dispatch_orders_in_fifo_order_and_updates_status) ... ok
+test_display_pending_orders_shows_all_rows_in_fifo_order (test_project.TestApplication.test_display_pending_orders_shows_all_rows_in_fifo_order) ... ok
+test_duplicate_order_id_is_rejected (test_project.TestApplication.test_duplicate_order_id_is_rejected) ... ok
+test_end_of_input_exits_without_crashing (test_project.TestApplication.test_end_of_input_exits_without_crashing) ... ok
+test_invalid_menu_choices_are_rejected_then_exit_works (test_project.TestApplication.test_invalid_menu_choices_are_rejected_then_exit_works) ... ok
+test_invalid_order_id_is_rejected_then_reprompted (test_project.TestApplication.test_invalid_order_id_is_rejected_then_reprompted) ... ok
+test_search_finds_existing_order_and_reports_position (test_project.TestApplication.test_search_finds_existing_order_and_reports_position) ... ok
+test_search_reports_missing_order (test_project.TestApplication.test_search_reports_missing_order) ... ok
+test_total_pending_reports_count_and_front_order (test_project.TestApplication.test_total_pending_reports_count_and_front_order) ... ok
+test_dequeue_on_empty_queue_raises_index_error (test_project.TestOrderQueue.test_dequeue_on_empty_queue_raises_index_error) ... ok
+test_dequeue_returns_orders_in_fifo_order (test_project.TestOrderQueue.test_dequeue_returns_orders_in_fifo_order) ... ok
+test_enqueue_increases_size_and_sets_front (test_project.TestOrderQueue.test_enqueue_increases_size_and_sets_front) ... ok
+test_interleaved_enqueue_dequeue_keeps_fifo_order (test_project.TestOrderQueue.test_interleaved_enqueue_dequeue_keeps_fifo_order) ... ok
+test_node_stores_order_and_next_pointer (test_project.TestOrderQueue.test_node_stores_order_and_next_pointer) ... ok
+test_peek_does_not_remove_the_front_order (test_project.TestOrderQueue.test_peek_does_not_remove_the_front_order) ... ok
+test_peek_on_empty_queue_raises_index_error (test_project.TestOrderQueue.test_peek_on_empty_queue_raises_index_error) ... ok
+test_queue_can_be_reused_after_becoming_empty (test_project.TestOrderQueue.test_queue_can_be_reused_after_becoming_empty) ... ok
+test_search_for_missing_order_returns_none_and_minus_one (test_project.TestOrderQueue.test_search_for_missing_order_returns_none_and_minus_one) ... ok
+test_search_position_updates_after_dispatch (test_project.TestOrderQueue.test_search_position_updates_after_dispatch) ... ok
+test_search_returns_order_and_one_based_position (test_project.TestOrderQueue.test_search_returns_order_and_one_based_position) ... ok
+test_traverse_returns_orders_without_removing_them (test_project.TestOrderQueue.test_traverse_returns_orders_without_removing_them) ... ok
+test_food_description_and_address_are_validated (test_project.TestValidation.test_food_description_and_address_are_validated) ... ok
+test_invalid_customer_names_are_rejected (test_project.TestValidation.test_invalid_customer_names_are_rejected) ... ok
+test_invalid_order_ids_are_rejected (test_project.TestValidation.test_invalid_order_ids_are_rejected) ... ok
+test_order_starts_pending_and_can_be_dispatched (test_project.TestValidation.test_order_starts_pending_and_can_be_dispatched) ... ok
+test_valid_customer_names_are_accepted (test_project.TestValidation.test_valid_customer_names_are_accepted) ... ok
+test_valid_order_ids_are_accepted (test_project.TestValidation.test_valid_order_ids_are_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.007s
+
+OK

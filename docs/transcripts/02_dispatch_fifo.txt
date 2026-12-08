@@ -1,0 +1,188 @@
+$ python main.py
+# Scenario: Dispatching in FIFO order, then attempting to dispatch an empty queue
+# Note: scripted input; this file contains real program output.
+
+==========================================
+      FOOD DELIVERY ORDER DISPATCHER
+==========================================
+  Queue (FIFO) | Python 3 Console App
+==========================================
+
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 1
+
+------------------------------------------------------------
+ADD NEW ORDER
+------------------------------------------------------------
+Tip: type 'cancel' at any prompt to return to the menu.
+
+Enter Order ID: 101
+Enter Customer Name: Aarav Sharma
+Enter Food / Order Description: 2x Paneer Wrap, 1x Masala Chai
+Enter Delivery Address: 12 MG Road, Pune
+
+[SUCCESS] Order #101 added to the queue.
+Position in queue: 1 of 1
+Status: Pending
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 1
+
+------------------------------------------------------------
+ADD NEW ORDER
+------------------------------------------------------------
+Tip: type 'cancel' at any prompt to return to the menu.
+
+Enter Order ID: 102
+Enter Customer Name: Diya Patel
+Enter Food / Order Description: 1x Chicken Biryani
+Enter Delivery Address: 45 Park Street, Kolkata
+
+[SUCCESS] Order #102 added to the queue.
+Position in queue: 2 of 2
+Status: Pending
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 1
+
+------------------------------------------------------------
+ADD NEW ORDER
+------------------------------------------------------------
+Tip: type 'cancel' at any prompt to return to the menu.
+
+Enter Order ID: 103
+Enter Customer Name: Rohan Mehta
+Enter Food / Order Description: 3x Veg Momos, 1x Cold Coffee
+Enter Delivery Address: 8 Lake View, Bengaluru
+
+[SUCCESS] Order #103 added to the queue.
+Position in queue: 3 of 3
+Status: Pending
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 2
+
+------------------------------------------------------------
+DISPATCH NEXT ORDER
+------------------------------------------------------------
+[SUCCESS] Order dispatched to the next available rider.
+  Order ID : 101
+  Customer : Aarav Sharma
+  Food     : 2x Paneer Wrap, 1x Masala Chai
+  Address  : 12 MG Road, Pune
+  Status   : Dispatched
+  Placed   : 08-Dec-2026 11:32:10
+
+Remaining pending orders: 2
+Next in line (front): #102 - Diya Patel
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 2
+
+------------------------------------------------------------
+DISPATCH NEXT ORDER
+------------------------------------------------------------
+[SUCCESS] Order dispatched to the next available rider.
+  Order ID : 102
+  Customer : Diya Patel
+  Food     : 1x Chicken Biryani
+  Address  : 45 Park Street, Kolkata
+  Status   : Dispatched
+  Placed   : 08-Dec-2026 11:32:10
+
+Remaining pending orders: 1
+Next in line (front): #103 - Rohan Mehta
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 2
+
+------------------------------------------------------------
+DISPATCH NEXT ORDER
+------------------------------------------------------------
+[SUCCESS] Order dispatched to the next available rider.
+  Order ID : 103
+  Customer : Rohan Mehta
+  Food     : 3x Veg Momos, 1x Cold Coffee
+  Address  : 8 Lake View, Bengaluru
+  Status   : Dispatched
+  Placed   : 08-Dec-2026 11:32:10
+
+Remaining pending orders: 0
+The queue is now empty.
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 2
+
+------------------------------------------------------------
+DISPATCH NEXT ORDER
+------------------------------------------------------------
+[INFO] There are no pending orders to dispatch.
+       Add a new order first (menu option 1).
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 4
+
+------------------------------------------------------------
+PENDING ORDERS (FIFO ORDER)
+------------------------------------------------------------
+[INFO] The pending order queue is empty.
+------------------------------------------
+1. Add New Order
+2. Dispatch Next Order
+3. Search Order
+4. Display Pending Orders
+5. View Total Pending Orders
+6. Exit
+------------------------------------------
+Enter your choice: 6
+
+Thank you for using the Food Delivery Order Dispatcher. Goodbye!

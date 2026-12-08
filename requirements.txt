@@ -1,0 +1,7 @@
+# Food Delivery Order Dispatcher - runtime requirements
+#
+# The console application (main.py) uses ONLY the Python 3 standard library.
+# Flask is required only for the optional web frontend (web_app.py).
+#
+# Requirement: Python 3.8 or newer.
+Flask>=3.0
